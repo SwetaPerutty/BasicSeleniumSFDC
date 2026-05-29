@@ -1,0 +1,36 @@
+- A singleton class is a class that allows only one instance of itself to be created
+and provides a global point of access to that instance. This design pattern is often
+used when you want to ensure that there is only one instance of a class throughout
+the application, such as for managing shared resources or configurations.
+- To implement a singleton class in Java, you typically follow these steps:
+  1. Make the constructor private to prevent instantiation from outside the class.
+  2. Create a private static variable to hold the single instance of the class.
+  3. Provide a public static method that returns the instance of the class, creating it if it doesn't already exist.
+- Here's a simple example of a singleton class in Java:
+```java
+public class Singleton {
+    // Step 2: Create a private static variable to hold the single instance
+    private static Singleton instance;
+    // Step 1: Make the constructor private
+    private Singleton() {
+        // Private constructor to prevent instantiation
+    }
+    // Step 3: Provide a public static method to get the instance
+    public static Singleton getInstance() {
+        if (instance == null) {
+            instance = new Singleton(); // Create the instance if it doesn't exist
+        }
+        return instance; // Return the single instance
+    }
+}
+```
+- In this example, the `Singleton` class has a private constructor, a private static variable called `instance`,
+and a public static method `getInstance()` that returns the single instance of the class.
+The first time `getInstance()` is called, it creates the instance; subsequent calls will return
+the already created instance, ensuring that only one instance of the `Singleton` class exists
+throughout the application. This pattern is useful for managing shared resources, such as database connections
+or configuration settings, where you want to ensure that there is only one instance of the resource being used.
+
+Refer to the classes 'Report' and 'Test` in the package `com.training.singleton` for an implementation
+of the singleton design pattern. Report class is a singleton class that generates a report, and Test class demonstrates
+how to use the Report singleton.
